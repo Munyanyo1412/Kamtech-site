@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:white;
+    color:#222;
+}
+
+header{
+    background:white;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ddd;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:20px;
+    font-weight:500;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:#f8fafc;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+}
+
+.products{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.products h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.content{
+    padding:20px;
+}
+
+.content h3{
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:24px;
+    color:#2563eb;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.cart{
+    position:fixed;
+    right:20px;
+    top:20px;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid #ddd;
+    margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cart">
+🛒 <span id="cart">0</span>
+</div>
+
+<header>
+    <div class="logo">TechStore</div>
+
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#">Portables</a>
+        <a href="#">Gaming</a>
+        <a href="#">Accessoires</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Boutique Informatique</h1>
+    <p>Ordinateurs, composants et accessoires de qualité.</p>
+    <a href="#produits" class="btn">Découvrir</a>
+</section>
+
+<section class="products" id="produits">
+    <h2>Nos Produits</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800" alt="">
+            <div class="content">
+                <h3>PC Portable Pro</h3>
+                <p>Intel Core i7 • 16 Go RAM • SSD 512 Go</p>
+                <div class="price">799 €</div>
+                <button onclick="addCart()">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800" alt="">
+            <div class="content">
+                <h3>PC Gamer RGB</h3>
+                <p>RTX 4060 • Ryzen 7 • 32 Go RAM</p>
+                <div class="price">1499 €</div>
+                <button onclick="addCart()">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800" alt="">
+            <div class="content">
+                <h3>Écran Gaming 27"</h3>
+                <p>144 Hz • Full HD • IPS</p>
+                <div class="price">249 €</div>
+                <button onclick="addCart()">Ajouter au panier</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 TechStore - Tous droits réservés
+</footer>
+
+<script>
+let total = 0;
+
+function addCart(){
+    total++;
+    document.getElementById("cart").innerText = total;
+}
+</script>
+
+</body>
+</html>
